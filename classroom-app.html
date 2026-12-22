@@ -13,91 +13,102 @@ h1{font-size:clamp(18px,2.6vw,38px);margin:0;text-wrap:balance}
 .section-head{margin:clamp(24px,5vh,60px) 0 18px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .section-head p{margin:0;font-size:clamp(13px,1.3vw,16px);color:#775457}
 @media(max-width:480px){header{font-size:12px;gap:5px}}
-/* Section 04: a static comparison, with a shared print and standalone layout. */
+/* Section 04: static comparison. Bar lengths use a common maximum of 28 万元. */
 #sim{scroll-margin-top:58px}
 body.classroom-mode:has(#sim:not([hidden])) .intro{display:none!important}
 #sim>.section-head>p{font-size:15px;max-width:none;line-height:1.55;color:#755357}
 #sim>.section-head>h2{font-size:27px;line-height:1.35}
-.fair-share{--wine:#851f31;--rule:#dec5c2;--muted:#775457;--text:#3b1c20;display:flex;flex-direction:column;gap:32px;color:var(--text);border-top:2px solid var(--wine);padding:32px 0 10px;margin:0 auto 2rem;line-height:1.6;text-wrap:pretty}
-.fair-share p,.fair-share h3{margin:0;max-width:none;letter-spacing:0}
-.fair-share .fair-lead{font-size:clamp(26px,2.55vw,38px);line-height:1.4;letter-spacing:-.025em;font-weight:600}
-.fair-lead strong{font-weight:750;color:var(--wine);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fair-body{display:grid;grid-template-columns:1.23fr 1fr;align-items:stretch;gap:4%}
-.fair-book,.fair-ideas{min-width:0}
-.fair-book{display:flex;flex-direction:column;gap:17px}
-.fair-share .fair-label{font-size:20px;font-weight:600;line-height:1.6}
-.fair-share table{width:100%;height:auto;table-layout:fixed;border-collapse:collapse;margin:0;line-height:1.4;font-variant-numeric:tabular-nums}
-.fair-share th,.fair-share td{padding:12px 18px;border:0;border-bottom:1px solid var(--rule);text-align:right;vertical-align:middle;white-space:nowrap}
-.fair-share th:first-child{text-align:left;width:39%}
-.fair-share thead th{font-size:17px;font-weight:500;background:transparent;color:var(--muted);border-top:1px solid var(--rule);padding-block:10px}
-.fair-share tbody th{font-size:21px;font-weight:600}
-.fair-share small{font-size:.83em;margin-left:.35em;font-weight:500;color:var(--muted)}
-.fair-share td{font-size:25px;font-weight:500}
-.fair-share .fair-front>*{background:#f6e1df;color:var(--wine);font-weight:700}
-.fair-share .fair-front small{color:inherit}
-.fair-ideas{display:flex;flex-direction:column;gap:24px;justify-content:space-between;border-left:1px solid var(--rule);padding-left:8%}
-.fair-share h3{font-size:25px;font-weight:700;line-height:1.4;color:var(--wine)}
-.fair-ideas p,.fair-case p{font-size:20px;line-height:1.7}
-.fair-ideas p{margin-top:7px}
-.fair-case{display:flex;align-items:baseline;gap:32px;border-top:1px solid var(--wine);padding-top:22px}
-.fair-case h3{font-size:22px;flex:none}
+.fair-share{--wine:#86182b;--muted:#765456;--ink-fair:#3b1c20;--rule:#dec5c2;--space:34px;display:flex;flex-direction:column;gap:var(--space);padding:30px 0 15px;border-top:2px solid var(--wine);color:var(--ink-fair);line-height:1.5;font-variant-numeric:tabular-nums}
+.fair-share :is(h3,p){margin:0;max-width:none;text-wrap:pretty;letter-spacing:0}
+.fair-share .fair-lead{font-size:clamp(26px,2.67vw,38px);font-weight:600;letter-spacing:-.022em;line-height:1.4}
+.fair-lead strong{font-weight:750;color:var(--wine);white-space:nowrap}
+.fair-body{display:grid;grid-template-columns:46% 50%;gap:4%;align-items:stretch}
+.fair-share .firm-a{background:#b6765b}
+.fair-share .firm-b{background:var(--wine)}
+.fair-share .fair-book{width:100%;margin:0;table-layout:fixed;border-collapse:collapse;font-size:21px;line-height:1.4}
+.fair-book :is(th,td){text-align:right;white-space:nowrap;vertical-align:middle;padding:12px 16px;border:none;border-bottom:1px solid var(--rule)}
+.fair-book th:first-child{width:36%;text-align:left}
+.fair-book thead th{font-size:22px;font-weight:700;padding-top:0}
+.fair-book thead th:first-child{font-weight:500;font-size:18px;color:var(--muted)}
+.fair-book i{display:inline-block;width:.63em;height:.63em;margin-right:.4em;vertical-align:.08em}
+.fair-book tbody th{font-weight:500}
+.fair-book td{font-size:23px;font-weight:550}
+.fair-book .fair-mean>*{background:#f6e1df;color:var(--wine);font-weight:700}
+.fair-charts{display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-left:1px solid var(--rule);padding-left:7%}
+.fair-charts section{background:transparent;border:none;margin:0;padding:0}
+.fair-charts section+section{border-top:1px solid var(--rule);padding-top:18px}
+.fair-charts h3{display:flex;align-items:baseline;gap:.5em;font-weight:700;font-size:22px;margin-bottom:8px;line-height:1.4}
+.fair-charts small{font-size:.8em;color:var(--muted);font-weight:500}
+.fair-charts h3 span{margin-left:auto;font-size:.85em;color:var(--wine);font-weight:600}
+.fair-bar{font-size:18px;display:flex;align-items:center;gap:.7em;color:var(--muted);white-space:nowrap;min-height:2.05em}
+.fair-bar i{flex:none;display:block;height:.85em;width:calc((100% - 10.3em) * var(--value) / 28)}
+.fair-bar b{font-weight:600;font-size:1.15em;color:var(--ink-fair)}
+.fair-case{border-top:1px solid var(--wine);padding-top:20px;display:flex;gap:32px;align-items:baseline}
+.fair-case h3{font-size:23px;flex:none;font-weight:700;color:var(--wine)}
+.fair-case p{font-size:20px;line-height:1.75}
 .fair-case strong{font-weight:650}
-.classroom-mode .fair-share{height:100%;gap:20px;justify-content:space-evenly;margin:0;padding:4px 0}
+.classroom-mode .fair-share{height:100%;padding:8px 0;gap:18px;justify-content:space-evenly}
 .classroom-mode .fair-share .fair-lead{font-size:38px}
-.classroom-mode .fair-share .fair-label{font-size:22px}
-.classroom-mode .fair-ideas p,.classroom-mode .fair-case p{font-size:21px}
-.classroom-mode .fair-ideas{justify-content:space-around;gap:14px}
-.classroom-mode .fair-book td{font-size:27px}
-.classroom-mode .fair-book tbody th{font-size:23px}
-@media(max-width:1130px){
- body:not(.classroom-mode) .fair-body{grid-template-columns:auto;gap:28px}
- body:not(.classroom-mode) .fair-ideas{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
- body:not(.classroom-mode) #sim>.section-head{flex-wrap:wrap;gap:10px}
- body:not(.classroom-mode) #sim>.section-head>p{flex-basis:100%}
+.classroom-mode .fair-book td{font-size:25px}
+.classroom-mode .fair-book th,.classroom-mode .fair-charts h3{font-size:23px}
+.classroom-mode .fair-book thead th:first-child{font-size:19px}
+.classroom-mode .fair-bar{font-size:20px}
+.classroom-mode .fair-case p{font-size:21px}
+@media(max-width:1230px){
+ body:not(.classroom-mode) .fair-body{grid-template-columns:100%;gap:30px}
+ body:not(.classroom-mode) .fair-charts{border:none;padding:0}
+ body:not(.classroom-mode) .fair-case{flex-direction:column;gap:5px}
 }
-@media(max-width:760px){
+@media(max-width:900px){
+ body:not(.classroom-mode) #sim>.section-head{flex-wrap:wrap;gap:10px}
+ body:not(.classroom-mode) #sim>.section-head>p{flex-basis:100%;font-size:13px}
  body:not(.classroom-mode) #sim>.section-head>h2{font-size:clamp(18px,4.5vw,24px)}
- body:not(.classroom-mode) #sim>.section-head>p{font-size:13px}
- body:not(.classroom-mode) .fair-book .fair-label{font-size:clamp(13px,3.63vw,17px);text-wrap:balance}
+ body:not(.classroom-mode) .fair-share{gap:24px;padding-top:20px}
  body:not(.classroom-mode) .fair-lead span{display:block}
- body:not(.classroom-mode) .fair-share{gap:22px;padding-top:20px}
- body:not(.classroom-mode) .fair-share .fair-lead{font-size:clamp(17px,5.15vw,27px);line-height:1.55;text-wrap:balance}
- body:not(.classroom-mode) .fair-share .fair-label,body:not(.classroom-mode) .fair-ideas p,body:not(.classroom-mode) .fair-case p{font-size:16px}
- body:not(.classroom-mode) .fair-ideas,body:not(.classroom-mode) .fair-case{display:grid;grid-template-columns:1fr;gap:18px}
- body:not(.classroom-mode) .fair-case{gap:7px;padding-top:17px}
- body:not(.classroom-mode) .fair-share h3{font-size:19px}
- body:not(.classroom-mode) .fair-share :is(th,td){padding:11px 3px;font-size:clamp(15px,4.3vw,21px)}
- body:not(.classroom-mode) .fair-share thead th{font-size:clamp(12px,3.35vw,17px)}
- body:not(.classroom-mode) .fair-share tbody th{font-size:clamp(13px,3.8vw,17px)}
- body:not(.classroom-mode) .fair-share small{margin-left:0}
+ body:not(.classroom-mode) .fair-share .fair-lead{font-size:clamp(18px,5.3vw,26px);line-height:1.5}
+ body:not(.classroom-mode) .fair-book :is(th,td){font-size:clamp(13px,3.95vw,20px);padding:11px 4px}
+ body:not(.classroom-mode) .fair-book thead th:first-child{font-size:clamp(12px,3.5vw,18px)}
+ body:not(.classroom-mode) .fair-charts h3{font-size:clamp(14px,4.25vw,21px);gap:.4em}
+ body:not(.classroom-mode) .fair-bar{font-size:clamp(13px,3.7vw,18px)}
+ body:not(.classroom-mode) .fair-case h3{font-size:19px}
+ body:not(.classroom-mode) .fair-case p{font-size:16px}
 }
 @media print{.fair-share{break-inside:avoid;print-color-adjust:exact}}
 </style>
 </head>
 <body><main>
 <header><span>美好生活不止一张工资条</span><span>04 / 发展与分配</span></header>
-<div class="section-head"><h1>分配公平：谁分享了增长成果？</h1><p>教学假设，仅比较利润分成，非胖东来实际数据。</p></div>
-<article class="fair-share" aria-label="两种利润分配方案的比较">
-  <p class="fair-lead">人均多分 <strong>5,000 元</strong>，<span>90 名一线员工却各少分 <strong>1.5 万元</strong>。</span></p>
+<div class="section-head"><h1>分配公平：谁分得更多？</h1><p>两家虚构的同行企业，仅比较年度利润分成。</p></div>
+<article class="fair-share" aria-label="甲、乙两家企业的利润分配对照">
+  <p class="fair-lead">乙企业人均比甲多分 <strong>5,000 元</strong>，<span>但<strong>九成</strong>员工分得更少。</span></p>
   <div class="fair-body">
-    <div class="fair-book">
-      <p class="fair-label">同一批 100 人的分成总额：950 万元 → 1,000 万元</p>
-      <table aria-label="每人分成对照，单位为万元">
-        <thead><tr><th scope="col">每人分成（万元）</th><th scope="col">方案 A</th><th scope="col">方案 B</th><th scope="col">增减</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">全员平均</th><td>9.5</td><td>10</td><td>+0.5</td></tr>
-          <tr class="fair-front"><th scope="row">一线员工 <small>90 人</small></th><td>9.5</td><td>8</td><td>−1.5</td></tr>
-          <tr><th scope="row">管理人员 <small>10 人</small></th><td>9.5</td><td>28</td><td>+18.5</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="fair-ideas">
-      <div><h3>差距的依据是什么？</h3>
-        <p>公平不等于平均分。方案 B 中，管理人员的分成是一线员工的 3.5 倍。岗位责任和实际贡献能否解释这一差距？</p></div>
-      <div><h3>一线员工有发言权吗？</h3>
-        <p>分配前，员工能否参与商定标准？分配后，能否核对自己的分成，有异议时能否申请复核？</p></div>
+    <table class="fair-book" aria-label="两家企业的年利润与员工分成">
+      <thead>
+        <tr><th scope="col">各 100 名员工</th><th scope="col"><i class="firm-a"></i>甲企业</th><th scope="col"><i class="firm-b"></i>乙企业</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">可分配利润</th><td>1,000 万元</td><td>2,000 万元</td></tr>
+        <tr><th scope="row">员工分享比例</th><td>95%</td><td>50%</td></tr>
+        <tr><th scope="row">员工分成总额</th><td>950 万元</td><td>1,000 万元</td></tr>
+        <tr class="fair-mean"><th scope="row">全员平均分成</th><td>9.5 万元</td><td>10 万元</td></tr>
+      </tbody>
+    </table>
+    <div class="fair-charts">
+      <section>
+        <h3>一线员工 <small>各 90 人</small><span>乙比甲每人少分 1.5 万元</span></h3>
+        <div class="fair-bar">甲企业<i class="firm-a" style="--value:9.5"></i><b>9.5 万元</b></div>
+        <div class="fair-bar">乙企业<i class="firm-b" style="--value:8"></i><b>8 万元</b></div>
+      </section>
+      <section>
+        <h3>管理人员 <small>各 10 人</small><span>乙比甲每人多分 18.5 万元</span></h3>
+        <div class="fair-bar">甲企业<i class="firm-a" style="--value:9.5"></i><b>9.5 万元</b></div>
+        <div class="fair-bar">乙企业<i class="firm-b" style="--value:28"></i><b>28 万元</b></div>
+      </section>
     </div>
   </div>
-  <aside class="fair-case"><h3>回到胖东来</h3><p>企业自述的“约 95%”是员工（含管理层）合计分享的利润比例。<strong>单看这个比例，无法判断一线员工分得是否公平。</strong></p></aside>
+  <aside class="fair-case">
+    <h3>平均数背后</h3>
+    <p>乙企业的 10 名管理人员分得了员工分成总额的 28%，拉高了全员平均数。<br><strong>判断分配是否公平，要看多数劳动者实际分到多少，也要看收入差距是否与劳动贡献相称。</strong></p>
+  </aside>
 </article>
 </main></body></html>
